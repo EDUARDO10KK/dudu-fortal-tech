@@ -60,18 +60,39 @@ clientRegistration.addEventListener("submit", async (event) => {
   ].join("\n");
   clientWhatsappUrl = `https://wa.me/message/YRGBGXL42F5NF1?text=${encodeURIComponent(message)}`;
   clientRegistration.hidden = true;
+  clientGateStatus.textContent = "Registrando seus dados...";
+  let registrationSaved = false;
+  try {
+    const backend = await (window.DuduBackendReady || Promise.resolve(null));
+    if (!backend) throw new Error("O serviço de cadastro não está disponível.");
+    await backend.saveClientRegistration({
+      name: data.get("nome"),
+      phone: data.get("telefone"),
+      device: data.get("aparelho"),
+    });
+    registrationSaved = true;
+  } catch (error) {
+    console.error("Could not save client registration:", error);
+  }
+
   clientWhatsappButton.hidden = false;
   clientWhatsappButton.disabled = true;
   clientWhatsappButton.textContent = "Preparando sua comemoração...";
   clientGateStatus.textContent = "🎉 Parabéns! Seu pedido de cadastro está pronto. Vamos comemorar!";
 
+  let celebrationMessage = "";
   try {
     await playClientCelebration();
-    clientGateStatus.textContent = "🎉 Que bom ter você com a gente! Toque abaixo para enviar seus dados pelo WhatsApp e concluir o cadastro.";
+    celebrationMessage = "🎉 Que bom ter você com a gente! Toque abaixo para enviar seus dados pelo WhatsApp e concluir o cadastro.";
   } catch (error) {
-    clientGateStatus.textContent = "Seu pedido está pronto. O navegador não permitiu tocar a música, mas você pode continuar para o WhatsApp.";
+    console.error("Could not play the client celebration sound:", error);
+    celebrationMessage = "Seu pedido está pronto. O navegador não permitiu tocar a música, mas você pode continuar para o WhatsApp.";
   }
 
+  const registrationStatus = registrationSaved
+    ? "Seus dados também ficaram registrados no painel."
+    : "Não conseguimos registrar seus dados no painel; você ainda pode concluir pelo WhatsApp.";
+  clientGateStatus.textContent = `${celebrationMessage} ${registrationStatus}`;
   clientWhatsappButton.disabled = false;
   clientWhatsappButton.textContent = "Enviar cadastro pelo WhatsApp";
   clientWhatsappButton.focus();
@@ -129,6 +150,25 @@ contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = new FormData(contactForm);
   const files = [...mediaInput.files];
+  let quoteSaved = false;
+  try {
+    const backend = await (window.DuduBackendReady || Promise.resolve(null));
+    if (!backend) throw new Error("O serviço de orçamento não está disponível.");
+    await backend.saveQuoteRequest({
+      name: data.get("nome"),
+      phone: data.get("telefone"),
+      neighborhood: data.get("bairro"),
+      device: data.get("aparelho"),
+      problem: data.get("problema"),
+      attachmentNames: files.map((file) => file.name),
+    });
+    quoteSaved = true;
+  } catch (error) {
+    console.error("Could not save quote request:", error);
+  }
+  const quoteSaveStatus = quoteSaved
+    ? "O pedido ficou registrado no painel."
+    : "Não conseguimos registrar o pedido no painel; você ainda pode falar pelo WhatsApp.";
   const message = [
     "Olá! Gostaria de solicitar um orçamento.",
     `Nome: ${data.get("nome")}`,
@@ -149,14 +189,17 @@ contactForm.addEventListener("submit", async (event) => {
         text: message,
         files,
       });
-      formStatus.textContent = "Compartilhamento aberto. Selecione o WhatsApp para enviar os arquivos.";
+      formStatus.textContent = `Compartilhamento aberto. Selecione o WhatsApp para enviar os arquivos. ${quoteSaveStatus}`;
       return;
     } catch (error) {
-      if (error.name === "AbortError") return;
-      formStatus.textContent = "Não foi possível compartilhar os arquivos automaticamente. Anexe-os no WhatsApp.";
+      if (error.name === "AbortError") {
+        formStatus.textContent = `Compartilhamento cancelado. ${quoteSaveStatus}`;
+        return;
+      }
+      formStatus.textContent = `Não foi possível compartilhar os arquivos automaticamente. Anexe-os no WhatsApp. ${quoteSaveStatus}`;
     }
   } else if (files.length) {
-    formStatus.textContent = "O WhatsApp será aberto. Anexe nele os arquivos selecionados para enviar as fotos ou vídeos.";
+    formStatus.textContent = `O WhatsApp será aberto. Anexe nele os arquivos selecionados para enviar as fotos ou vídeos. ${quoteSaveStatus}`;
   }
 
   window.location.href = `https://wa.me/message/YRGBGXL42F5NF1?text=${encodeURIComponent(message)}`;
