@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 390">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef2f4"/>
+      <stop offset=".45" stop-color="#7c8994"/>
+      <stop offset="1" stop-color="#ccd3d8"/>
+    </linearGradient>
+    <linearGradient id="display" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#536d80"/>
+      <stop offset=".5" stop-color="#1a2730"/>
+      <stop offset="1" stop-color="#080c0f"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="260" cy="358" rx="190" ry="16" fill="#000" opacity=".28"/>
+  <rect x="38" y="28" width="444" height="302" rx="22" fill="url(#metal)" stroke="#eff4f6" stroke-opacity=".7" stroke-width="6"/>
+  <rect x="58" y="48" width="404" height="262" rx="12" fill="url(#display)" stroke="#111820" stroke-width="3"/>
+  <circle cx="260" cy="39" r="4" fill="#26343d"/>
+  <circle cx="260" cy="179" r="52" fill="none" stroke="#7f9caf" stroke-opacity=".55" stroke-width="3"/>
+  <circle cx="260" cy="179" r="34" fill="none" stroke="#9bb0bc" stroke-opacity=".38" stroke-width="2"/>
+  <rect x="444" y="101" width="12" height="58" rx="6" fill="#73808a"/>
+  <rect x="444" y="169" width="12" height="48" rx="6" fill="#73808a"/>
+  <path d="M58 271h404" stroke="#fff" stroke-opacity=".07"/>
+</svg>
