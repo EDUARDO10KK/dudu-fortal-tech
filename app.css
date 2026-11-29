@@ -1008,7 +1008,7 @@ footer { min-height: 170px; display: grid; grid-template-columns: 1fr auto auto;
     gap: 8px 20px;
     padding: 10px 24px;
   }
-  .brand { grid-column: 2; justify-self: center; }
+  .topbar .brand { grid-column: 2; justify-self: center; }
   .header-actions { grid-column: 3; justify-self: end; }
   .nav {
     display: flex;
