@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dudu Fortal Tech | Assistência e venda em Messejana</title>
+    <meta name="description" content="Assistência e venda em Messejana, Fortaleza. Mais de 4 anos de experiência e atendimento no seu local." />
+    <link rel="icon" type="image/png" href="./assets/dudu-fortaltech.png" />
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <dialog class="client-gate" id="client-gate" aria-labelledby="client-gate-title">
+      <div class="client-gate-card">
+        <p class="eyebrow">Dudu Fortal Tech</p>
+        <h2 id="client-gate-title">Vamos cuidar do seu celular?</h2>
+        <p class="client-gate-intro">Cadastre-se como cliente para receber atendimento e novidades direto pelo WhatsApp. É rapidinho!</p>
+        <form class="client-gate-form" id="client-registration">
+          <label for="client-name">Seu nome</label>
+          <input id="client-name" name="nome" type="text" placeholder="Como podemos chamar você?" autocomplete="name" required />
+          <label for="client-phone">Seu telefone / WhatsApp</label>
+          <input id="client-phone" name="telefone" type="tel" placeholder="(85) 99999-9999" autocomplete="tel" required />
+          <label for="client-device">Modelo do seu celular</label>
+          <input id="client-device" name="aparelho" type="text" placeholder="Ex.: iPhone 11, Moto G..." required />
+          <button class="button client-register-button" type="submit">Quero ser cliente</button>
+        </form>
+        <p class="client-gate-status" id="client-gate-status" role="status" aria-live="polite"></p>
+        <button class="button client-whatsapp-button" id="client-whatsapp" type="button" hidden>Enviar cadastro pelo WhatsApp</button>
+        <button class="client-cancel-button" id="client-cancel" type="button">Cancelar e entrar no site</button>
+        <p class="client-gate-note">O cadastro é opcional. Você pode conhecer o site sem se cadastrar.</p>
+      </div>
+    </dialog>
+
+    <header class="topbar">
+      <a class="brand" href="#inicio"><img class="brand-logo" src="./assets/dudu-profile.png" alt="Dudu Fortal Tech" /><span>Dudu Fortal <b>Tech</b></span></a>
+      <nav class="nav"><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#produtos">Produtos</a><a href="#aparelhos">Aparelhos</a><a href="#contato">Contato</a></nav>
+      <div class="header-actions"><button class="theme-toggle" type="button" aria-label="Alternar tema">◐</button><a class="button small" href="#orcamento">Orçamento</a></div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-copy">
+          <p class="eyebrow">Assistência técnica em Messejana</p>
+          <h1>Solução rápida para o seu <em>smartphone</em></h1>
+          <p class="lead">Mais de 4 anos de experiência em reparos, vendas e atendimento no seu local.</p>
+          <div class="hero-actions"><a class="button" href="#orcamento">Solicitar atendimento</a><a class="button ghost" href="#servicos">Ver serviços</a></div>
+          <div class="stats"><div><strong>4+</strong><span>anos de experiência</span></div><div><strong>Rápido</strong><span>atendimento local</span></div><div><strong>Qualidade</strong><span>peças e acessórios</span></div></div>
+        </div>
+      </section>
+
+      <section class="section" id="servicos">
+        <div class="section-heading"><p class="eyebrow">O que fazemos</p><h2>Serviços especializados</h2></div>
+        <div class="cards services">
+          <article>
+            <div class="service-card-top">
+              <span class="card-number">01</span>
+              <svg class="service-mascot" viewBox="0 0 84 84" aria-hidden="true">
+                <circle class="mascot-head" cx="42" cy="17" r="10" />
+                <path d="M38 17h.1m7.8 0h.1M39 22q3 2 6 0" />
+                <path class="mascot-body" d="M22 72v-9c0-13 8-22 20-22s20 9 20 22v9" />
+                <path d="M28 48v9q0 5 7 6m21-15v9q0 5-7 6" />
+                <rect class="mascot-phone" x="35" y="46" width="14" height="23" rx="3" />
+                <path d="M40 64h4" />
+              </svg>
+            </div>
+            <h3>Troca de tela</h3><p>Troca rápida com teste completo e garantia do serviço.</p>
+          </article>
+          <article>
+            <div class="service-card-top">
+              <span class="card-number">02</span>
+              <svg class="service-mascot" viewBox="0 0 84 84" aria-hidden="true">
+                <circle class="mascot-head" cx="42" cy="17" r="10" />
+                <path d="M38 17h.1m7.8 0h.1M39 22q3 2 6 0" />
+                <path class="mascot-body" d="M22 72v-9c0-13 8-22 20-22s20 9 20 22v9" />
+                <path d="M28 48v9q0 5 7 6m21-15v9q0 5-7 6" />
+                <rect class="mascot-phone" x="35" y="46" width="14" height="23" rx="3" />
+                <path d="M40 64h4" />
+              </svg>
+            </div>
+            <h3>Troca de bateria</h3><p>Baterias novas para devolver autonomia ao aparelho.</p>
+          </article>
+          <article>
+            <div class="service-card-top">
+              <span class="card-number">03</span>
+              <svg class="service-mascot" viewBox="0 0 84 84" aria-hidden="true">
+                <circle class="mascot-head" cx="42" cy="17" r="10" />
+                <path d="M38 17h.1m7.8 0h.1M39 22q3 2 6 0" />
+                <path class="mascot-body" d="M22 72v-9c0-13 8-22 20-22s20 9 20 22v9" />
+                <path d="M28 48v9q0 5 7 6m21-15v9q0 5-7 6" />
+                <rect class="mascot-phone" x="35" y="46" width="14" height="23" rx="3" />
+                <path d="M40 64h4" />
+              </svg>
+            </div>
+            <h3>Reparo em placa</h3><p>Diagnóstico avançado e micro-soldagem para falhas complexas.</p>
+          </article>
+          <article>
+            <div class="service-card-top">
+              <span class="card-number">04</span>
+              <svg class="service-mascot" viewBox="0 0 84 84" aria-hidden="true">
+                <circle class="mascot-head" cx="42" cy="17" r="10" />
+                <path d="M38 17h.1m7.8 0h.1M39 22q3 2 6 0" />
+                <path class="mascot-body" d="M22 72v-9c0-13 8-22 20-22s20 9 20 22v9" />
+                <path d="M28 48v9q0 5 7 6m21-15v9q0 5-7 6" />
+                <rect class="mascot-phone" x="35" y="46" width="14" height="23" rx="3" />
+                <path d="M40 64h4" />
+              </svg>
+            </div>
+            <h3>Software e desbloqueios</h3><p>Atualização, recuperação e soluções de software.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="produtos">
+        <div class="section-heading"><p class="eyebrow">Loja</p><h2>Acessórios selecionados</h2></div>
+        <div class="cards products">
+          <article>
+            <div class="product-art">
+              <svg class="product-icon" viewBox="0 0 96 96" aria-hidden="true"><path d="M27 48a21 21 0 0 1 42 0v12a8 8 0 0 1-8 8h-4V48h12M27 48v20h4V48"/><path d="M39 69v5a9 9 0 0 0 9 9h6"/><rect x="53" y="80" width="10" height="7" rx="3"/></svg>
+              <span>ACESSÓRIO</span>
+            </div>
+            <h3>Acessórios premium</h3><p>Produtos selecionados para seu celular.</p>
+          </article>
+          <article>
+            <div class="product-art">
+              <svg class="product-icon" viewBox="0 0 96 96" aria-hidden="true"><path d="M23 27h18v13H23zM55 56h18v13H55z"/><path d="M32 40v10a17 17 0 0 0 17 17h6"/><path d="M32 27v-8m-6 8v-8m35 50v8m6-8v8"/><path d="M48 53V40a8 8 0 0 1 8-8h8"/></svg>
+              <span>CABO E CARREGADOR</span>
+            </div>
+            <h3>Cabos e carregadores</h3><p>Compatíveis com os principais modelos.</p>
+          </article>
+          <article>
+            <div class="product-art">
+              <svg class="product-icon" viewBox="0 0 96 96" aria-hidden="true"><rect x="29" y="12" width="38" height="72" rx="9"/><path d="M39 20h18M42 75h12"/><circle cx="48" cy="31" r="2"/><path d="M23 22v52a8 8 0 0 0 8 8M73 22v52a8 8 0 0 1-8 8"/></svg>
+              <span>CAPINHA</span>
+            </div>
+            <h3>Capinhas premium</h3><p>Proteção com estilo.</p>
+          </article>
+          <article>
+            <div class="product-art">
+              <svg class="product-icon" viewBox="0 0 96 96" aria-hidden="true"><rect x="30" y="13" width="36" height="68" rx="7"/><path d="M39 21h18M42 73h12"/><path d="m23 29 5-5m40 0 5 5M21 39h7m40 0h7M24 50h5m38 0h5"/><path d="m42 45 5 5 9-11"/></svg>
+              <span>PELÍCULA 3D</span>
+            </div>
+            <h3>Película 3D</h3><p>Proteção para a tela do aparelho.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section phones-section" id="aparelhos">
+        <div class="section-heading phones-heading">
+          <div><p class="eyebrow">Venda de aparelhos</p><h2>Escolha seu próximo aparelho <span class="black-friday-label">Black Friday</span></h2></div>
+        </div>
+        <div class="phone-grid">
+          <article class="phone-card phone-card-featured">
+            <div class="phone-badge">Disponível</div>
+            <div class="phone-art"><img src="./assets/moto-g06.svg" alt="Motorola Moto G06" /></div>
+            <div class="phone-info">
+              <p class="phone-type">Moto G06</p>
+              <h3>Motorola Moto G06</h3>
+              <p>Aparelho seminovo revisado e pronto para uso.</p>
+              <a class="phone-cta" href="https://wa.me/message/YRGBGXL42F5NF1?text=Ol%C3%A1!%20Quero%20informações%20sobre%20o%20Motorola%20Moto%20G06." target="_blank" rel="noreferrer">Consultar no WhatsApp <span>→</span></a>
+            </div>
+          </article>
+          <article class="phone-card">
+            <div class="phone-badge">Consulte</div>
+            <div class="phone-art"><img src="./assets/iphone-7.svg" alt="iPhone 7" /></div>
+            <div class="phone-info">
+              <p class="phone-type">iPhone</p>
+              <h3>iPhone 7</h3>
+              <p>Consulte disponibilidade, armazenamento e estado de conservação.</p>
+              <a class="phone-cta" href="https://wa.me/message/YRGBGXL42F5NF1?text=Ol%C3%A1!%20Quero%20consultar%20o%20iPhone%207." target="_blank" rel="noreferrer">Consultar no WhatsApp <span>→</span></a>
+            </div>
+          </article>
+          <article class="phone-card">
+            <div class="phone-badge">Consulte</div>
+            <div class="phone-art"><img src="./assets/galaxy-tab-t810.svg" alt="Samsung Galaxy Tab T810 10.1" /></div>
+            <div class="phone-info">
+              <p class="phone-type">Tablet 10.1"</p>
+              <h3>Samsung Galaxy Tab T810</h3>
+              <p>Tablet 10.1 polegadas; consulte modelo, capacidade e estado.</p>
+              <a class="phone-cta" href="https://wa.me/message/YRGBGXL42F5NF1?text=Ol%C3%A1!%20Quero%20consultar%20o%20Samsung%20Galaxy%20Tab%20T810%2010.1." target="_blank" rel="noreferrer">Consultar no WhatsApp <span>→</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="orcamento">
+        <div><p class="eyebrow">Atendimento no seu local</p><h2>Precisa de ajuda?</h2><p>Conte o problema do seu aparelho e solicite um orçamento.</p></div>
+        <form class="contact-form" id="contact-form">
+          <input name="nome" type="text" placeholder="Seu nome" required />
+          <input name="telefone" type="tel" placeholder="Seu telefone" required />
+          <input name="bairro" type="text" placeholder="Seu bairro" required />
+          <input name="aparelho" type="text" placeholder="Modelo do aparelho" required />
+          <textarea name="problema" placeholder="Descreva o problema" required></textarea>
+          <label class="media-upload" for="media-files">
+            <span class="media-upload-title">Foto ou vídeo do problema (opcional)</span>
+            <input id="media-files" name="midia" type="file" accept="image/*,video/*" multiple />
+            <span class="media-upload-help">Selecione imagens ou vídeos para mostrar o defeito.</span>
+          </label>
+          <p class="media-selection" id="media-selection" aria-live="polite"></p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <button class="button" type="submit">Solicitar orçamento</button>
+        </form>
+      </section>
+    </main>
+
+    <footer id="contato">
+      <div class="brand footer-brand"><img class="brand-logo" src="./assets/dudu-profile.png" alt="Dudu Fortal Tech" /><span>Dudu Fortal <b>Tech</b></span></div>
+      <div class="footer-contact">
+        <p>
+          <a href="https://wa.me/message/YRGBGXL42F5NF1" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2.1 17.8L.7 23l5.4-1.4A11.8 11.8 0 0 0 12 23.4h0A11.8 11.8 0 0 0 20.5 3.5ZM12 21.4a9.7 9.7 0 0 1-5-1.4l-.3-.2-3.2.8.9-3.1-.2-.3A9.8 9.8 0 1 1 12 21.4Zm5.4-7.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.2-.2-.4-.3-.7-.5Z"/></svg>
+            <span>(85) 98218-3469</span>
+          </a>
+        </p>
+        <p>
+          <a href="https://www.instagram.com/dudufortaltech/" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1"/></svg>
+            <span>@dudufortaltech</span>
+          </a>
+        </p>
+        <p>
+          <a href="#inicio" aria-label="Messejana, Fortaleza">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-13A7 7 0 1 0 5 9c0 6.9 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span>Messejana, Fortaleza - CE</span>
+          </a>
+        </p>
+      </div>
+      <p>© 2026 Dudu Fortal Tech</p>
+    </footer>
+    <div class="floating-actions">
+      <a class="whatsapp-float" href="https://wa.me/message/YRGBGXL42F5NF1" target="_blank" rel="noreferrer" aria-label="Chamar no WhatsApp">
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 2.1 17.8L.7 23l5.4-1.4A11.8 11.8 0 0 0 12 23.4h0A11.8 11.8 0 0 0 20.5 3.5ZM12 21.4a9.7 9.7 0 0 1-5-1.4l-.3-.2-3.2.8.9-3.1-.2-.3A9.8 9.8 0 1 1 12 21.4Zm5.4-7.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.2-.2-.4-.3-.7-.5Z"/></svg>
+        </span>
+        <b>WhatsApp</b>
+      </a>
+      <button class="chat-launcher" id="chat-launcher" type="button" aria-label="Abrir chat" aria-controls="site-chat" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2 1-4A7.5 7.5 0 1 1 20 11.5Z" /><path d="M8 11.5h8m-8 3h5" /></svg>
+        <span>Chat</span>
+      </button>
+    </div>
+    <section class="chat-window" id="site-chat" role="dialog" aria-labelledby="chat-title" hidden>
+      <header class="chat-header">
+        <div><strong id="chat-title">Dudu Fortal Tech</strong><span>Atendimento pelo WhatsApp</span></div>
+        <button class="chat-close" id="chat-close" type="button" aria-label="Fechar chat">×</button>
+      </header>
+      <div class="chat-messages" aria-live="polite">
+        <p class="chat-greeting">Olá! Escreva sua mensagem e ela será encaminhada ao nosso WhatsApp.</p>
+      </div>
+      <form class="chat-form" id="site-chat-form">
+        <label class="sr-only" for="chat-message">Sua mensagem</label>
+        <input id="chat-message" name="mensagem" type="text" placeholder="Digite sua mensagem..." required />
+        <button type="submit" aria-label="Enviar mensagem">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-7 18-3-7-8-3Zm8 3 4-5" /></svg>
+        </button>
+      </form>
+      <p class="chat-status" id="chat-status" role="status" aria-live="polite"></p>
+    </section>
+    <script src="./app.js"></script>
+  </body>
+</html>
